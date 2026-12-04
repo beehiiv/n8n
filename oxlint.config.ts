@@ -7,6 +7,5 @@ export default defineConfig({
    ignorePatterns: [...cloudflare.ignorePatterns, 'dist'],
    rules: {
       'typescript/array-type': 'off',
-      'typescript/no-unsafe-type-assertion': 'off',
    },
 });
