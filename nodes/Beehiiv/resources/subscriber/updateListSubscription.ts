@@ -23,7 +23,7 @@ const showOnlyForUpdateListSubscriptionById = {
    identifyBy: ['id'],
 };
 
-export const subscriberUpdateListSubscriptionDescription: INodeProperties[] = [
+export const subscriberUpdateListSubscriptionDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForUpdateListSubscription },

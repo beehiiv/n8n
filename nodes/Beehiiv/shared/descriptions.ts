@@ -151,8 +151,8 @@ export const unwrapDataOutput = {
 
 export async function noContentSuccess(
    this: IExecuteSingleFunctions,
-   items: INodeExecutionData[],
-): Promise<INodeExecutionData[]> {
+   items: Array<INodeExecutionData>,
+): Promise<Array<INodeExecutionData>> {
    return items.map((item) => ({
       json: {
          success: true,

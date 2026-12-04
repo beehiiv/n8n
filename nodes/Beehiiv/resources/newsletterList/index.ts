@@ -8,7 +8,7 @@ const showOnlyForNewsletterLists = {
    resource: ['newsletterList'],
 };
 
-export const newsletterListDescription: INodeProperties[] = [
+export const newsletterListDescription: Array<INodeProperties> = [
    {
       displayName: 'Operation',
       name: 'operation',

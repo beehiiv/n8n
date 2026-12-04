@@ -23,7 +23,7 @@ const showOnlyForAddToListById = {
    identifyBy: ['id'],
 };
 
-export const subscriberAddToListDescription: INodeProperties[] = [
+export const subscriberAddToListDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForAddToList },

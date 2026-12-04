@@ -10,7 +10,7 @@ type BeehiivNamedResource = {
 };
 
 type BeehiivPage<T> = {
-   data?: T[];
+   data?: Array<T>;
    page?: number;
    total_pages?: number;
 };

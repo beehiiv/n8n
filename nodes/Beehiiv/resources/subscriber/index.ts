@@ -25,7 +25,7 @@ const showOnlyForSubscribers = {
    resource: ['subscriber'],
 };
 
-export const subscriberDescription: INodeProperties[] = [
+export const subscriberDescription: Array<INodeProperties> = [
    {
       displayName: 'Operation',
       name: 'operation',

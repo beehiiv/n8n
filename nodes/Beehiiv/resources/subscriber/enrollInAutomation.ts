@@ -23,7 +23,7 @@ const showOnlyForEnrollById = {
    identifyBy: ['id'],
 };
 
-export const subscriberEnrollInAutomationDescription: INodeProperties[] = [
+export const subscriberEnrollInAutomationDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForEnroll },

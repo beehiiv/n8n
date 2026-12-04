@@ -7,7 +7,7 @@ const showOnlyForCreate = {
    resource: ['subscriber'],
 };
 
-export const subscriberCreateDescription: INodeProperties[] = [
+export const subscriberCreateDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForCreate },
