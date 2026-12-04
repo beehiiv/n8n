@@ -1,4 +1,5 @@
-import { type INodeType, type INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
+import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { NodeConnectionTypes } from 'n8n-workflow';
 
 import { newsletterListDescription } from './resources/newsletterList';
 import { subscriberDescription } from './resources/subscriber';
