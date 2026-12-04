@@ -25,9 +25,9 @@ Each operation needs a publication.
 | Subscriber | Enroll in Automation | `POST /v2/publications/{publicationId}/automations/{automationId}/journeys` |
 | Newsletter List | Get Many | `GET /v2/publications/{publicationId}/newsletter_lists` |
 
-Create and update accept custom fields, UTM values, and related subscription options. Get Many lists subscriptions with Return All / Limit and cursor pagination, and can filter by email, status, tier, premium tier IDs, and creation date. Get Many and Get by Email can expand tags, custom fields, stats, referrals, premium tiers, and newsletter lists. Tag and list operations look up the subscriber by email when you do not have the ID. Remove Tags leaves the publication tag in place. Update List Subscription unsubscribes from that list only, not the publication.
+Create supports all subscription creation fields, including custom fields, UTM values, referral info, double opt-in override, tier and premium tiers (by ID or name), Stripe customer ID, complimentary gift ID, newsletter list IDs (and skipping auto-subscribe lists), and enrolling new subscribers directly in automations with an active **Add by API** trigger. Update supports all subscriber update fields, including deleting custom field values, changing email, assigning tiers and premium tiers, Stripe customer ID, complimentary gift ID, unsubscribing from the publication, and subscribing or unsubscribing from newsletter lists. Get Many lists subscriptions with Return All / Limit and cursor pagination, and can filter or sort by email, status, tier, premium tier IDs or names, creation date, and sort direction. Get Many and Get by Email can expand tags, custom fields, stats, referrals, premium tiers, and newsletter lists. Tag and list operations look up the subscriber by email when you do not have the ID. Remove Tags leaves the publication tag in place. Update List Subscription unsubscribes from that list only, not the publication.
 
-Enroll in Automation requires the automation to have an active **Add by API** trigger. Existing subscribers are not enrolled by Create; use Enroll in Automation for that.
+Enroll in Automation requires the automation to have an active **Add by API** trigger. Use Create's **Automation Names or IDs** field to enroll new subscribers in one call; use **Enroll in Automation** for subscribers who already exist in beehiiv.
 
 ## Credentials
 
@@ -44,10 +44,10 @@ Works with n8n 2.x and 3.x via `n8nNodesApiVersion: 1`. Built with `@n8n/node-cl
 
 Typical flow for a new reader:
 
-1. **Create** the subscriber with their email.
+1. **Create** the subscriber with their email, optional newsletter lists, and optional automations to enroll them in.
 2. **Add Tags** for segmentation.
-3. **Add to List** if they belong on a newsletter list that is not auto-subscribe.
-4. **Enroll in Automation** only for people who already exist in beehiiv.
+3. **Add to List** to add an existing subscriber to a newsletter list.
+4. **Enroll in Automation** to enroll an existing subscriber in an automation.
 
 To look up an existing subscriber, use **Get by Email**. To change one, use **Update** with email or subscription ID. To take someone off a newsletter list, use **Update List Subscription**.
 

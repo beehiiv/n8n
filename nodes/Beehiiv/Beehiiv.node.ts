@@ -3,7 +3,14 @@ import { NodeConnectionTypes } from 'n8n-workflow';
 
 import { newsletterListDescription } from './resources/newsletterList';
 import { subscriberDescription } from './resources/subscriber';
-import { searchAutomations, searchNewsletterLists, searchPublications } from './shared/listSearch';
+import {
+   getAutomations,
+   getNewsletterLists,
+   getPremiumTiers,
+   searchAutomations,
+   searchNewsletterLists,
+   searchPublications,
+} from './shared/listSearch';
 
 export class Beehiiv implements INodeType {
    description: INodeTypeDescription = {
@@ -56,6 +63,11 @@ export class Beehiiv implements INodeType {
          searchPublications,
          searchNewsletterLists,
          searchAutomations,
+      },
+      loadOptions: {
+         getAutomations,
+         getNewsletterLists,
+         getPremiumTiers,
       },
    };
 }

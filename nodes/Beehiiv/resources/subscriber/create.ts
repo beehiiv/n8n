@@ -1,6 +1,13 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { publicationSelect } from '../../shared/descriptions';
+import {
+   complimentaryGiftIdField,
+   premiumTierIdsField,
+   premiumTierNamesField,
+   publicationSelect,
+   stripeCustomerIdField,
+   subscriberTierField,
+} from '../../shared/descriptions';
 
 const showOnlyForCreate = {
    operation: ['create'],
@@ -106,6 +113,27 @@ export const subscriberCreateDescription: Array<INodeProperties> = [
       displayOptions: { show: showOnlyForCreate },
       options: [
          {
+            displayName: 'Automation Names or IDs',
+            name: 'automationIds',
+            type: 'multiOptions',
+            default: [],
+            typeOptions: {
+               loadOptionsMethod: 'getAutomations',
+               loadOptionsDependsOn: ['publicationId.value'],
+            },
+            description:
+               'Automations to enroll the subscriber in after creation. Requires an active Add by API trigger. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+            routing: {
+               send: {
+                  type: 'body',
+                  property: 'automation_ids',
+               },
+            },
+         },
+         {
+            ...complimentaryGiftIdField,
+         },
+         {
             displayName: 'Double Opt-In Override',
             name: 'doubleOptOverride',
             type: 'options',
@@ -122,6 +150,30 @@ export const subscriberCreateDescription: Array<INodeProperties> = [
                   property: 'double_opt_override',
                },
             },
+         },
+         {
+            displayName: 'Newsletter List Names or IDs',
+            name: 'newsletterListIds',
+            type: 'multiOptions',
+            default: [],
+            typeOptions: {
+               loadOptionsMethod: 'getNewsletterLists',
+               loadOptionsDependsOn: ['publicationId.value'],
+            },
+            description:
+               'Newsletter lists to subscribe the new subscriber to. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+            routing: {
+               send: {
+                  type: 'body',
+                  property: 'newsletter_list_ids',
+               },
+            },
+         },
+         {
+            ...premiumTierNamesField,
+         },
+         {
+            ...premiumTierIdsField,
          },
          {
             displayName: 'Referral Code',
@@ -150,21 +202,23 @@ export const subscriberCreateDescription: Array<INodeProperties> = [
             },
          },
          {
-            displayName: 'Tier',
-            name: 'tier',
-            type: 'options',
-            options: [
-               { name: 'Free', value: 'free' },
-               { name: 'Premium', value: 'premium' },
-            ],
-            default: 'free',
-            description: 'The subscription tier to assign',
+            displayName: 'Skip Newsletter List Auto-Subscribe',
+            name: 'skipNewsletterListAutoSubscribe',
+            type: 'boolean',
+            default: false,
+            description: 'Whether to skip auto-subscribing to newsletter lists configured with auto-subscribe',
             routing: {
                send: {
                   type: 'body',
-                  property: 'tier',
+                  property: 'skip_newsletter_list_auto_subscribe',
                },
             },
+         },
+         {
+            ...stripeCustomerIdField,
+         },
+         {
+            ...subscriberTierField,
          },
          {
             displayName: 'UTM Campaign',
