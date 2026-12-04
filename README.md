@@ -6,7 +6,7 @@ Official [beehiiv](https://www.beehiiv.com) community node for [n8n](https://n8n
 
 ## Installation
 
-After this package is published and verified, install it from the n8n nodes panel. Until then, self-hosted n8n can install `@beehiiv/n8n-nodes-beehiiv` as a community node. See the [n8n community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+After this package is published and verified, install it from the n8n nodes panel. Until then, self-hosted n8n can install `@beehiiv/n8n-nodes-beehiiv` as a community node; on n8n 3.0+, unverified community packages are disabled by default, so set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` until verification completes ([n8n 3.0 breaking changes](https://docs.n8n.io/changelog/v30-breaking-changes)). See the [n8n community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Operations
 
@@ -38,7 +38,7 @@ Enroll in Automation requires the automation to have an active **Add by API** tr
 
 ## Compatibility
 
-Built with `@n8n/node-cli` against `n8nNodesApiVersion: 1`. Local development uses Node.js 22.23.4 (`mise.toml`).
+Works with n8n 2.x and 3.x via `n8nNodesApiVersion: 1`. Built with `@n8n/node-cli` 1.4.1; local development uses Node.js 22.23.4 (`mise.toml`).
 
 ## Usage
 
@@ -56,7 +56,7 @@ To look up an existing subscriber, use **Get by Email**. To change one, use **Up
 - Node.js **22.23.4** and pnpm **10.6.5**
 - `pnpm install --frozen-lockfile`
 - `pnpm run hooks` once so the pre-commit hook runs (n8n forbids a `prepare` script on community nodes)
-- `pnpm run dev` starts local n8n with this node loaded (needs Docker or Podman)
+- `pnpm run dev` runs `n8n-node dev` to start local n8n with this node loaded (needs Docker or Podman). Pass `--n8n-image <image>` to pin a version, or `--external-n8n` to target an existing n8n instance running with `N8N_DEV_RELOAD=true`.
 - `pnpm run lint` is n8n's eslint check. `pnpm run format` and `pnpm run lint:biome` are Biome.
 
 ## Release
