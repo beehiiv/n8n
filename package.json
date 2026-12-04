@@ -28,6 +28,7 @@
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
     "lint:biome": "biome lint --write .",
+    "lint:oxlint": "oxlint .",
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease",
     "hooks": "husky"
@@ -50,12 +51,15 @@
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
-    "@n8n/node-cli": "0.56.1",
+    "@cloudflare/oxlint-config": "0.2.0",
+    "@n8n/node-cli": "1.4.1",
     "eslint": "9.32.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.7",
+    "oxlint": "1.95.0",
     "prettier": "3.6.2",
     "release-it": "^21.1.0",
+    "tsrs": "7.1.0-beta.tsrs5",
     "typescript": "5.9.2"
   },
   "peerDependencies": {

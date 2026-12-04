@@ -22,7 +22,7 @@ const showOnlyForRemoveTagsById = {
    identifyBy: ['id'],
 };
 
-export const subscriberRemoveTagsDescription: INodeProperties[] = [
+export const subscriberRemoveTagsDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForRemoveTags },

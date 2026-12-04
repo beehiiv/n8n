@@ -1,9 +1,14 @@
 import type { INodeProperties } from 'n8n-workflow';
 
 import {
+   complimentaryGiftIdField,
    identifySubscriberBy,
+   premiumTierIdsField,
+   premiumTierNamesField,
    publicationSelect,
+   stripeCustomerIdField,
    subscriberEmailField,
+   subscriberTierField,
    subscriptionIdField,
 } from '../../shared/descriptions';
 
@@ -22,7 +27,7 @@ const showOnlyForUpdateById = {
    identifyBy: ['id'],
 };
 
-export const subscriberUpdateDescription: INodeProperties[] = [
+export const subscriberUpdateDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForUpdate },
@@ -47,6 +52,9 @@ export const subscriberUpdateDescription: INodeProperties[] = [
       default: {},
       displayOptions: { show: showOnlyForUpdate },
       options: [
+         {
+            ...complimentaryGiftIdField,
+         },
          {
             displayName: 'Custom Fields',
             name: 'customFields',
@@ -74,6 +82,14 @@ export const subscriberUpdateDescription: INodeProperties[] = [
                         type: 'string',
                         default: '',
                      },
+                     {
+                        displayName: 'Delete',
+                        name: 'delete',
+                        type: 'boolean',
+                        default: false,
+                        description:
+                           'Whether to remove this custom field value from the subscriber. Ignores Value when enabled.',
+                     },
                   ],
                },
             ],
@@ -100,21 +116,34 @@ export const subscriberUpdateDescription: INodeProperties[] = [
             },
          },
          {
-            displayName: 'Tier',
-            name: 'tier',
-            type: 'options',
-            options: [
-               { name: 'Free', value: 'free' },
-               { name: 'Premium', value: 'premium' },
-            ],
-            default: 'free',
-            description: 'The subscription tier to assign',
+            displayName: 'Newsletter List Names or IDs',
+            name: 'newsletterListIds',
+            type: 'multiOptions',
+            default: [],
+            typeOptions: {
+               loadOptionsMethod: 'getNewsletterLists',
+               loadOptionsDependsOn: ['publicationId.value'],
+            },
+            description:
+               'Newsletter lists to subscribe the subscriber to. Adds to existing memberships and cannot be combined with Unsubscribe. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
             routing: {
                send: {
                   type: 'body',
-                  property: 'tier',
+                  property: 'newsletter_list_ids',
                },
             },
+         },
+         {
+            ...premiumTierNamesField,
+         },
+         {
+            ...premiumTierIdsField,
+         },
+         {
+            ...stripeCustomerIdField,
+         },
+         {
+            ...subscriberTierField,
          },
          {
             displayName: 'Unsubscribe',
@@ -126,6 +155,24 @@ export const subscriberUpdateDescription: INodeProperties[] = [
                send: {
                   type: 'body',
                   property: 'unsubscribe',
+               },
+            },
+         },
+         {
+            displayName: 'Unsubscribe Newsletter List Names or IDs',
+            name: 'unsubscribeNewsletterListIds',
+            type: 'multiOptions',
+            default: [],
+            typeOptions: {
+               loadOptionsMethod: 'getNewsletterLists',
+               loadOptionsDependsOn: ['publicationId.value'],
+            },
+            description:
+               'Newsletter lists to unsubscribe the subscriber from. Cannot overlap with Newsletter List Names or IDs. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+            routing: {
+               send: {
+                  type: 'body',
+                  property: 'unsubscribe_newsletter_list_ids',
                },
             },
          },

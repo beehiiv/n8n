@@ -7,7 +7,7 @@ const showOnlyForListGetMany = {
    resource: ['newsletterList'],
 };
 
-export const newsletterListGetManyDescription: INodeProperties[] = [
+export const newsletterListGetManyDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForListGetMany },

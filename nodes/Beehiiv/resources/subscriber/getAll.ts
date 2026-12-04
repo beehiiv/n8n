@@ -7,7 +7,7 @@ const showOnlyForGetMany = {
    resource: ['subscriber'],
 };
 
-export const subscriberGetManyDescription: INodeProperties[] = [
+export const subscriberGetManyDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForGetMany },
@@ -90,6 +90,23 @@ export const subscriberGetManyDescription: INodeProperties[] = [
             },
          },
          {
+            displayName: 'Direction',
+            name: 'direction',
+            type: 'options',
+            options: [
+               { name: 'Ascending', value: 'asc' },
+               { name: 'Descending', value: 'desc' },
+            ],
+            default: 'asc',
+            description: 'Sort order by creation date',
+            routing: {
+               send: {
+                  type: 'query',
+                  property: 'direction',
+               },
+            },
+         },
+         {
             displayName: 'Email',
             name: 'email',
             type: 'string',
@@ -107,15 +124,33 @@ export const subscriberGetManyDescription: INodeProperties[] = [
             ...subscriberExpandField,
          },
          {
-            displayName: 'Premium Tier IDs',
-            name: 'premiumTierIds',
+            displayName: 'Premium Tier Names',
+            name: 'premiumTiers',
             type: 'string',
             default: [],
             typeOptions: {
                multipleValues: true,
             },
-            placeholder: 'e.g. tier_00000000-0000-0000-0000-000000000000',
-            description: 'Only include subscriptions on these premium tiers',
+            placeholder: 'e.g. VIP',
+            description: 'Only include subscriptions on these premium tier names',
+            routing: {
+               send: {
+                  type: 'query',
+                  property: 'premium_tiers[]',
+               },
+            },
+         },
+         {
+            displayName: 'Premium Tier Names or IDs',
+            name: 'premiumTierIds',
+            type: 'multiOptions',
+            default: [],
+            typeOptions: {
+               loadOptionsMethod: 'getPremiumTiers',
+               loadOptionsDependsOn: ['publicationId.value'],
+            },
+            description:
+               'Only include subscriptions on these premium tiers. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
             routing: {
                send: {
                   type: 'query',

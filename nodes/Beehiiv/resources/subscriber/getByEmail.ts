@@ -7,7 +7,7 @@ const showOnlyForGetByEmail = {
    resource: ['subscriber'],
 };
 
-export const subscriberGetByEmailDescription: INodeProperties[] = [
+export const subscriberGetByEmailDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForGetByEmail },

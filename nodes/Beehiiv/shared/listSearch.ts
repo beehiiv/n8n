@@ -1,8 +1,10 @@
-import type { ILoadOptionsFunctions, INodeListSearchResult } from 'n8n-workflow';
+import type { ILoadOptionsFunctions, INodeListSearchResult, INodePropertyOptions } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 
 import { locatorValue } from './locator';
 import { beehiivApiRequest } from './transport';
+
+const MAX_LOAD_OPTIONS_PAGES = 10;
 
 type BeehiivNamedResource = {
    id: string;
@@ -10,7 +12,7 @@ type BeehiivNamedResource = {
 };
 
 type BeehiivPage<T> = {
-   data?: T[];
+   data?: Array<T>;
    page?: number;
    total_pages?: number;
 };
@@ -36,6 +38,19 @@ function filterResults(results: INodeListSearchResult['results'], filter?: strin
    );
 }
 
+async function fetchNamedPage(
+   context: ILoadOptionsFunctions,
+   path: string,
+   page: number,
+   qs: Record<string, string | number> = {},
+): Promise<BeehiivPage<BeehiivNamedResource>> {
+   return (await beehiivApiRequest.call(context, 'GET', path, {
+      limit: 100,
+      page,
+      ...qs,
+   })) as BeehiivPage<BeehiivNamedResource>;
+}
+
 async function searchNamedCollection(
    context: ILoadOptionsFunctions,
    path: string,
@@ -44,11 +59,7 @@ async function searchNamedCollection(
    qs: Record<string, string | number> = {},
 ): Promise<INodeListSearchResult> {
    const page = paginationToken ? Number(paginationToken) : 1;
-   const response = (await beehiivApiRequest.call(context, 'GET', path, {
-      limit: 100,
-      page,
-      ...qs,
-   })) as BeehiivPage<BeehiivNamedResource>;
+   const response = await fetchNamedPage(context, path, page, qs);
 
    const results = (response.data ?? []).map((item) => ({
       name: item.name,
@@ -61,6 +72,29 @@ async function searchNamedCollection(
       results: filterResults(results, filter),
       paginationToken: nextPage,
    };
+}
+
+async function loadNamedOptions(
+   context: ILoadOptionsFunctions,
+   path: string,
+   page = 1,
+   accumulated: Array<INodePropertyOptions> = [],
+): Promise<Array<INodePropertyOptions>> {
+   const response = await fetchNamedPage(context, path, page);
+   const nextOptions = [
+      ...accumulated,
+      ...(response.data ?? []).map((item) => ({
+         name: item.name,
+         value: item.id,
+      })),
+   ];
+   const totalPages = Math.min(response.total_pages ?? 1, MAX_LOAD_OPTIONS_PAGES);
+
+   if (page < totalPages) {
+      return loadNamedOptions(context, path, page + 1, nextOptions);
+   }
+
+   return nextOptions.sort((left, right) => left.name.localeCompare(right.name));
 }
 
 export async function searchPublications(
@@ -90,4 +124,19 @@ export async function searchAutomations(
 ): Promise<INodeListSearchResult> {
    const publicationId = getPublicationId(this);
    return searchNamedCollection(this, `/publications/${publicationId}/automations`, filter, paginationToken);
+}
+
+export async function getAutomations(this: ILoadOptionsFunctions): Promise<Array<INodePropertyOptions>> {
+   const publicationId = getPublicationId(this);
+   return loadNamedOptions(this, `/publications/${publicationId}/automations`);
+}
+
+export async function getNewsletterLists(this: ILoadOptionsFunctions): Promise<Array<INodePropertyOptions>> {
+   const publicationId = getPublicationId(this);
+   return loadNamedOptions(this, `/publications/${publicationId}/newsletter_lists`);
+}
+
+export async function getPremiumTiers(this: ILoadOptionsFunctions): Promise<Array<INodePropertyOptions>> {
+   const publicationId = getPublicationId(this);
+   return loadNamedOptions(this, `/publications/${publicationId}/tiers`);
 }

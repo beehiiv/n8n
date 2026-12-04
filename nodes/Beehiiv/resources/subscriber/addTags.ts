@@ -22,7 +22,7 @@ const showOnlyForAddTagsById = {
    identifyBy: ['id'],
 };
 
-export const subscriberAddTagsDescription: INodeProperties[] = [
+export const subscriberAddTagsDescription: Array<INodeProperties> = [
    {
       ...publicationSelect,
       displayOptions: { show: showOnlyForAddTags },

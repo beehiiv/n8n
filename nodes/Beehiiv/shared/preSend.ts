@@ -2,9 +2,14 @@ import type { IDataObject, IExecuteSingleFunctions, IHttpRequestOptions } from '
 import { NodeOperationError } from 'n8n-workflow';
 
 import { locatorValue } from './locator';
-import { beehiivApiRequest } from './transport';
+import { beehiivApiRequest, isDataObject } from './transport';
 
 export type SubscriberIdentifyBy = 'email' | 'id';
+
+function getEmail(context: IExecuteSingleFunctions): string {
+   const email = context.getNodeParameter('email');
+   return typeof email === 'string' ? email : '';
+}
 
 function getPublicationId(context: IExecuteSingleFunctions): string {
    const publicationId = locatorValue(context.getNodeParameter('publicationId', { extractValue: true }));
@@ -17,17 +22,14 @@ function getPublicationId(context: IExecuteSingleFunctions): string {
 }
 
 function getIdentifyBy(context: IExecuteSingleFunctions): SubscriberIdentifyBy {
-   const identifyBy = context.getNodeParameter('identifyBy') as SubscriberIdentifyBy;
+   const identifyBy = context.getNodeParameter('identifyBy');
 
-   switch (identifyBy) {
-      case 'email':
-      case 'id':
-         return identifyBy;
-      default: {
-         const exhaustive: never = identifyBy;
-         throw new NodeOperationError(context.getNode(), `Unhandled subscriber identifier: ${exhaustive}`);
-      }
+   if (identifyBy === 'email' || identifyBy === 'id') {
+      return identifyBy;
    }
+
+   const received = typeof identifyBy === 'object' ? JSON.stringify(identifyBy) : String(identifyBy);
+   throw new NodeOperationError(context.getNode(), `Unhandled subscriber identifier: ${received}`);
 }
 
 async function resolveSubscriptionId(context: IExecuteSingleFunctions, publicationId: string): Promise<string> {
@@ -42,17 +44,17 @@ async function resolveSubscriptionId(context: IExecuteSingleFunctions, publicati
          return subscriptionId;
       }
       case 'email': {
-         const email = context.getNodeParameter('email') as string;
+         const email = getEmail(context);
          if (!email) {
             throw new NodeOperationError(context.getNode(), 'Email is required');
          }
 
-         const response = (await beehiivApiRequest.call(
+         const response = await beehiivApiRequest.call(
             context,
             'GET',
             `/publications/${publicationId}/subscriptions/by_email/${encodeURIComponent(email)}`,
-         )) as IDataObject;
-         const data = response.data as IDataObject | undefined;
+         );
+         const data = isDataObject(response.data) ? response.data : undefined;
          const subscriptionId = typeof data?.id === 'string' ? data.id : '';
 
          if (!subscriptionId) {
@@ -100,7 +102,7 @@ export async function applyUpdateSubscriberUrl(
          break;
       }
       case 'email': {
-         const email = this.getNodeParameter('email') as string;
+         const email = getEmail(this);
          requestOptions.url = `/publications/${publicationId}/subscriptions/by_email/${encodeURIComponent(email)}`;
          break;
       }
@@ -128,7 +130,7 @@ export async function applyGetByEmailUrl(
    requestOptions: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
    const publicationId = getPublicationId(this);
-   const email = this.getNodeParameter('email') as string;
+   const email = getEmail(this);
 
    if (!email) {
       throw new NodeOperationError(this.getNode(), 'Email is required');
@@ -174,11 +176,11 @@ export async function applySubscriberIdentityBody(
    requestOptions: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
    const identifyBy = getIdentifyBy(this);
-   const body = (requestOptions.body ?? {}) as IDataObject;
+   const body: IDataObject = isDataObject(requestOptions.body) ? requestOptions.body : {};
 
    switch (identifyBy) {
       case 'email':
-         body.email = this.getNodeParameter('email') as string;
+         body.email = getEmail(this);
          break;
       case 'id':
          body.subscription_id = locatorValue(this.getNodeParameter('subscriptionId', { extractValue: true }));

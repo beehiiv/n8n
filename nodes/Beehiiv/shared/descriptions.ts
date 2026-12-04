@@ -138,6 +138,92 @@ export const automationSelect: INodeProperties = {
    ],
 };
 
+export const complimentaryGiftIdField: INodeProperties = {
+   displayName: 'Complimentary Gift ID',
+   name: 'complimentaryGiftId',
+   type: 'string',
+   placeholder: 'e.g. comp_access_00000000-0000-0000-0000-000000000000',
+   default: '',
+   description: 'Prefixed ID of the complimentary access object to apply to the subscriber',
+   routing: {
+      send: {
+         type: 'body',
+         property: 'complimentary_gift_id',
+      },
+   },
+};
+
+export const premiumTierNamesField: INodeProperties = {
+   displayName: 'Premium Tier Names',
+   name: 'premiumTiers',
+   type: 'string',
+   default: [],
+   typeOptions: {
+      multipleValues: true,
+   },
+   placeholder: 'e.g. VIP',
+   description:
+      'Premium tier names to assign. Can be combined with Premium Tier Names or IDs and takes precedence over Tier.',
+   routing: {
+      send: {
+         type: 'body',
+         property: 'premium_tiers',
+      },
+   },
+};
+
+export const premiumTierIdsField: INodeProperties = {
+   displayName: 'Premium Tier Names or IDs',
+   name: 'premiumTierIds',
+   type: 'multiOptions',
+   default: [],
+   typeOptions: {
+      loadOptionsMethod: 'getPremiumTiers',
+      loadOptionsDependsOn: ['publicationId.value'],
+   },
+   description:
+      'Premium tiers to assign by ID. Can be combined with Premium Tier Names and takes precedence over Tier. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+   routing: {
+      send: {
+         type: 'body',
+         property: 'premium_tier_ids',
+      },
+   },
+};
+
+export const stripeCustomerIdField: INodeProperties = {
+   displayName: 'Stripe Customer ID',
+   name: 'stripeCustomerId',
+   type: 'string',
+   placeholder: 'e.g. cus_12345abcde',
+   default: '',
+   description: 'The Stripe customer ID associated with the subscriber',
+   routing: {
+      send: {
+         type: 'body',
+         property: 'stripe_customer_id',
+      },
+   },
+};
+
+export const subscriberTierField: INodeProperties = {
+   displayName: 'Tier',
+   name: 'tier',
+   type: 'options',
+   options: [
+      { name: 'Free', value: 'free' },
+      { name: 'Premium', value: 'premium' },
+   ],
+   default: 'free',
+   description: 'The subscription tier to assign',
+   routing: {
+      send: {
+         type: 'body',
+         property: 'tier',
+      },
+   },
+};
+
 export const unwrapDataOutput = {
    postReceive: [
       {
@@ -151,8 +237,8 @@ export const unwrapDataOutput = {
 
 export async function noContentSuccess(
    this: IExecuteSingleFunctions,
-   items: INodeExecutionData[],
-): Promise<INodeExecutionData[]> {
+   items: Array<INodeExecutionData>,
+): Promise<Array<INodeExecutionData>> {
    return items.map((item) => ({
       json: {
          success: true,

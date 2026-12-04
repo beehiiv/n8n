@@ -12,7 +12,7 @@ export class BeehiivApi implements ICredentialType {
       dark: 'file:../nodes/Beehiiv/beehiiv.dark.svg',
    } as const;
 
-   properties: INodeProperties[] = [
+   properties: Array<INodeProperties> = [
       {
          displayName: 'API Key',
          name: 'apiKey',
