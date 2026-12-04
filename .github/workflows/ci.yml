@@ -23,7 +23,7 @@ jobs:
           version: 1.9.4
 
       - name: Check formatting
-        run: biome check --linter-enabled=false credentials nodes
+        run: biome check --linter-enabled=false credentials nodes oxlint.config.ts
 
   biome:
     name: Biome
@@ -37,7 +37,7 @@ jobs:
           version: 1.9.4
 
       - name: Lint
-        run: biome lint credentials nodes
+        run: biome lint credentials nodes oxlint.config.ts
 
   oxlint:
     name: oxlint
