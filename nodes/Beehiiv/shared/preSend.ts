@@ -47,11 +47,11 @@ async function resolveSubscriptionId(context: IExecuteSingleFunctions, publicati
             throw new NodeOperationError(context.getNode(), 'Email is required');
          }
 
-         const response = (await beehiivApiRequest.call(
+         const response = await beehiivApiRequest.call(
             context,
             'GET',
             `/publications/${publicationId}/subscriptions/by_email/${encodeURIComponent(email)}`,
-         )) as IDataObject;
+         );
          const data = response.data as IDataObject | undefined;
          const subscriptionId = typeof data?.id === 'string' ? data.id : '';
 
