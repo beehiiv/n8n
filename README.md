@@ -57,7 +57,7 @@ To look up an existing subscriber, use **Get by Email**. To change one, use **Up
 - `pnpm install --frozen-lockfile`
 - `pnpm run hooks` once so the pre-commit hook runs (n8n forbids a `prepare` script on community nodes)
 - `pnpm run dev` runs `n8n-node dev` to start local n8n with this node loaded (needs Docker or Podman). Pass `--n8n-image <image>` to pin a version, or `--external-n8n` to target an existing n8n instance running with `N8N_DEV_RELOAD=true`.
-- `pnpm run lint` is n8n's eslint check. `pnpm run format` and `pnpm run lint:biome` are Biome.
+- `pnpm run lint` is n8n's eslint check. `pnpm run lint:oxlint` runs oxlint. `pnpm run format` and `pnpm run lint:biome` are Biome.
 
 ## Release
 
