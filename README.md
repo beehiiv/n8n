@@ -38,7 +38,7 @@ Enroll in Automation requires the automation to have an active **Add by API** tr
 
 ## Compatibility
 
-Built with `@n8n/node-cli` against `n8nNodesApiVersion: 1`. Local development uses Node.js 22.23.4 (`mise.toml`).
+Built with `@n8n/node-cli` against `n8nNodesApiVersion: 1`. Local development uses Node.js 22.24.0 (`mise.toml`).
 
 ## Usage
 
@@ -53,7 +53,7 @@ To look up an existing subscriber, use **Get by Email**. To change one, use **Up
 
 ## Development
 
-- Node.js **22.23.4** and pnpm **10.6.5**
+- Node.js **22.24.0** and pnpm **10.6.5**
 - `pnpm install --frozen-lockfile`
 - `pnpm run hooks` once so the pre-commit hook runs (n8n forbids a `prepare` script on community nodes)
 - `pnpm run dev` starts local n8n with this node loaded (needs Docker or Podman)
